@@ -1,0 +1,201 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+//MOSTRAR LOGIN
+int login() {
+    char senha[30];
+    char usuario[50];
+    
+    int tentativas = 3;
+    int valido = 0;
+    
+    do {
+        printf("============= LOGIN =============\n");
+        printf("Você tem: %d tentativas\n", tentativas);
+        printf("Usuário: \n");
+        fgets(usuario, 50, stdin);
+        usuario[strcspn(usuario, "\n")] = '\0';
+    
+        printf("Senha: \n");
+        fgets(senha, 30, stdin);
+        senha[strcspn(senha, "\n")] = '\0';
+    
+        if (strcmp(usuario, "Miguel Thiago") == 0 && strcmp(senha, "1234") == 0) {
+            valido = 1;
+            return valido;
+        } else {
+            tentativas -= 1;
+            system("clear");
+        } 
+    } while (tentativas > 0);
+    return valido;
+} 
+ 
+void menu() {
+    
+    char funcionario[] = "Miguel Thiago";
+    char cliente[5][50], telefone[5][50];
+    char pet[10][100], especie[10][100], raca[10][100], portePet[10][100];
+    int totalClientes = 0, x = 0, z = 0, totalPet = 0;
+    int nrPet[5];
+    
+    //itens do comprovante
+    char itemNome[10][50];
+    int itemQtd[10];
+    int itemValor[10];
+    int totalItens = 0;
+    float total = 0;
+    
+    int opcao;
+    
+    do {
+        printf("\n=================================\n");
+        printf("\n====== PETSHOP AMIGO FIEL =======\n");
+        printf("\n=================================\n");
+        printf("[1] Cadastros\n[2] Serviços\n[3] Produtos\n[4] Comprovante final\n[5] Sair\n");
+        printf("Digite a opção desejada: ");
+        scanf("%d", &opcao); getchar();
+    
+        switch(opcao) {
+            case 1: {
+                do {
+                    printf("\n=================================\n");
+                    printf("\n=========== CADASTROS ===========\n");
+                    printf("\n=================================\n");
+                    printf("CADA CLIENTE CADASTRADO DEVE TER UM PET");
+                    printf("[1] Cadastrar\n[2] Consultar todos os cadastros\n[3] Voltar ao menu\n");
+                    printf("Digite a opção desejada: ");
+                    scanf("%d", &opcao); getchar();
+                        
+                    switch (opcao) {
+                        case 1: {
+                            printf("Digite quantos usuários vai cadastrar: ");
+                            scanf("%d", &x); getchar();
+                            
+                            if (totalClientes > 0) {
+                                totalClientes += x;
+                            } else {
+                                totalClientes = x;
+                            }
+                            
+                            if (totalClientes < 5) {    
+                            for (int c = totalClientes - x; c < totalClientes; c++) {
+                                printf("Digite o nome: ");
+                                fgets(cliente[c], 50, stdin);
+                                cliente[c][strcspn(cliente[c], "\n")] = '\0';
+                                    
+                                printf("Digite o telefone: ");
+                                fgets(telefone[c], 50, stdin);
+                                telefone[c][strcspn(telefone[c], "\n")] = '\0';
+                                
+                                do {    
+                                    printf("Digite quantos PETS o cliente tem: ");
+                                    scanf("%d", &z); getchar();
+                                    nrPet[c] = z;
+                                } while (nrPet[c] > 2 || nrPet[c] <= 0);
+                                    
+                                totalPet += z; 
+                        
+                                for (int i = totalPet - z; i < totalPet; i++) {
+                                        printf("Digite o nome do %d° PET: ", i + 1);
+                                        fgets(pet[i], 100, stdin);
+                                        pet[i][strcspn(pet[i], "\n")] = '\0';
+                                            
+                                        printf("Digite a espécie do PET: ");
+                                        fgets(especie[i], 100, stdin);
+                                        especie[i][strcspn(especie[i], "\n")] = '\0';
+                                            
+                                        printf("Digite a raça do PET: ");
+                                        fgets(raca[i], 100, stdin);
+                                        raca[i][strcspn(raca[i], "\n")] = '\0';
+                                            
+                                        printf("Digite o porte do PET: \n[Pequeno/Médio/Grande]");
+                                        fgets(portePet[i], 100, stdin);
+                                        portePet[i][strcspn(portePet[i], "\n")] = '\0';
+                                }
+                                
+                            }
+                            } else {
+                                printf("Limite de cadatros atingidos!");
+                                totalClientes -= x;
+                            }
+                                break;
+                            } case 2: {
+                                for (int c = 0; c < totalClientes; c++) {
+                                    printf("========= CLIENTE %d ===========", c + 1);
+                                    printf("Nome: %s\n", cliente[c]);
+                                    printf("Telefone: %s\n", telefone[c]);
+                                    printf("Nº de PETS: %s\n", nrPet[c]);
+                                    printf("Nome do PET: %s\n", pet[c]);
+                                    printf("Espécie do PET: %s\n", especie[c]);
+                                    printf("Raça do PET: %s\n", raca[c]);
+                                    printf("Porte do PET: %s\n", portePet[c]);
+                                }
+                                break;
+                            } case 3: {
+                                break;
+                            } default: {
+                                printf("Digite um valor válido!");
+                                system("clear");
+                            }
+                    }    
+                } while (opcao != 3); 
+                  
+                break;  
+            } case 2: {
+                
+                break;
+            } case 3: {
+                do {
+                    printf("\n=================================\n");
+                    printf("\n=========== PRODUTOS ===========\n");
+                    printf("\n=================================\n");
+                    printf("[1] Alimentos\n[2] Acessórios\n[3] Higiene\n[4] Voltar\n");
+                    printf("Digite a opção desejada: ");
+                    scanf("%d", &opcao); getchar();
+                    switch(opcao) {
+                        case 1: {
+                            
+                            break;
+                        } case 2: {
+                            
+                            break;
+                        }case 3: {
+                            
+                            break;
+                        } case 4: {
+                            
+                            break;
+                        } default: {
+                            printf("Digite um valor válido!");
+                        }
+                    }
+                } while (opcao != 4);
+                break;
+            } case 4: {
+                
+                break;
+            } case 5: {
+                printf("Encerrando sistema..."); 
+                break;
+            } default: {
+                printf("Digite um valor válido!");
+            }
+        }
+    } while (opcao != 5);
+} 
+
+int main() {
+    
+    if (login() == 0) {
+        printf("Limite de tentativas atingido, ENCERRANDO!");
+    } else {
+        system("clear");
+        menu();
+    }
+    
+    
+
+    return 0;
+}
