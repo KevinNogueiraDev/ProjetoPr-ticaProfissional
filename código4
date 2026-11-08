@@ -1,0 +1,397 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+//MOSTRAR LOGIN
+int login() {
+    char senha[30];
+    char usuario[50];
+    
+    int tentativas = 3;
+    int valido = 0;
+    
+    do {
+        printf("============= LOGIN =============\n");
+        printf("Você tem: %d tentativas\n", tentativas);
+        printf("Usuário: \n");
+        fgets(usuario, 50, stdin);
+        usuario[strcspn(usuario, "\n")] = '\0';
+    
+        printf("Senha: \n");
+        fgets(senha, 30, stdin);
+        senha[strcspn(senha, "\n")] = '\0';
+    
+        if (strcmp(usuario, "Miguel Thiago") == 0 && strcmp(senha, "1234") == 0) {
+            valido = 1;
+            return valido;
+        } else {
+            tentativas -= 1;
+            system("clear");
+        } 
+    } while (tentativas > 0);
+    return valido;
+} 
+ 
+void funcBanho (int portePet[10], char itemNome[10][50][100], float itemValor[10][10], int totalItens[10], float total[10], int somaBusca) {
+    
+    if (portePet[somaBusca] == 1) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Banho para PET Pequeno");
+        itemValor[somaBusca][totalItens[somaBusca]] = 20;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 20;
+    } else if (portePet[somaBusca] == 2) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Banho para PET Médio");
+        itemValor[somaBusca][totalItens[somaBusca]] = 30;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 30;
+    } else if (portePet[somaBusca] == 3) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Banho para PET Grande");
+        itemValor[somaBusca][totalItens[somaBusca]] = 40;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 40;
+    }
+}
+
+void funcTosa (char itemNome[10][50][100], float itemValor[10][10], int totalItens[10], float total[10], int somaBusca) {
+    int opcao;
+    printf("Qual tosa você quer fazer?\n");
+    printf("1 - Tosa higiênica = R$ 20\n");
+    printf("2 - Tosa completa = R$ 30\n");
+    printf("3 - Tosa na tesoura = R$ 20\n");
+    printf("Digite a opção desejada: ");
+    scanf("%d", &opcao); getchar();
+    
+    if (opcao == 1) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Tosa higiênica");
+        itemValor[somaBusca][totalItens[somaBusca]] = 20;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 20;
+    } else if (opcao == 2) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Tosa completa");
+        itemValor[somaBusca][totalItens[somaBusca]] = 30;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 30;
+    } else if (opcao == 3) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Tosa na tesoura");
+        itemValor[somaBusca][totalItens[somaBusca]] = 20;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 20;
+    }
+}
+ 
+void funcVeterinaria (char itemNome[10][50][100], float itemValor[10][10], int totalItens[10], float total[10], int somaBusca) {
+    int opcao;
+    printf("Qual procedimento veterinário quer fazer?\n");
+    printf("1 - Consulta = R$ 30\n");
+    printf("2 - Vacina = R$ 50\n");
+    printf("3 - Exame = R$ 30\n");
+    printf("Digite a opção desejada: ");
+    scanf("%d", &opcao); getchar();
+    
+    if (opcao == 1) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Consulta");
+        itemValor[somaBusca][totalItens[somaBusca]] = 30;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 30;
+    } else if (opcao == 2) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Vacina");
+        itemValor[somaBusca][totalItens[somaBusca]] = 50;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 50;
+    } else if (opcao == 3) {
+        strcpy(itemNome[somaBusca][totalItens[somaBusca]], "Exame");
+        itemValor[somaBusca][totalItens[somaBusca]] = 30;
+        totalItens[somaBusca] += 1;
+        total[somaBusca] += 30;
+    }
+} 
+    
+int main() {
+    
+    if (login() == 0) {
+        printf("Limite de tentativas atingido, ENCERRANDO!");
+    } else {
+        system("clear");
+        char cliente[5][50], telefone[5][50];
+        char pet[10][100], especie[10][100], raca[10][100];
+        int portePet[10];
+        int totalClientes = 0, x = 0, z = 0, totalPet = 0;
+        int nrPet[5];
+        
+        //variáveis de busca
+        char clienteBusca[50];
+        int encontrou;
+        int somaBusca = 0;
+        int contadora;
+    
+        //itens do comprovante
+        char itemNome[10][50][100];
+        int itemQtd[10];
+        float itemValor[10][10];
+        int totalItens[10];
+        float total[10];
+    
+        int opcao;
+    
+        do {
+            printf("\n=================================\n");
+            printf("\n====== PETSHOP AMIGO FIEL =======\n");
+            printf("\n=================================\n");
+            printf("[1] Cadastros\n[2] Serviços\n[3] Produtos\n[4] Comprovante final\n[5] Sair\n");
+            printf("Digite a opção desejada: ");
+            scanf("%d", &opcao); getchar();
+    
+            switch(opcao) {
+                case 1: {
+                    do {
+                        printf("\n=========== CADASTROS ===========\n");
+                        printf("CADA CLIENTE CADASTRADO DEVE TER UM PET");
+                        printf("[1] Cadastrar\n[2] Voltar ao menu\n");
+                        printf("Digite a opção desejada: ");
+                        scanf("%d", &opcao); getchar();
+                        
+                        switch (opcao) {
+                            case 1: {
+                                printf("Digite quantos usuários vai cadastrar: ");
+                                scanf("%d", &x); getchar();
+                            
+                                if (totalClientes > 0) {
+                                    totalClientes += x;
+                                } else {
+                                    totalClientes = x;
+                                }
+                            
+                                if (totalClientes < 5) {    
+                                for (int c = totalClientes - x; c < totalClientes; c++) {
+                                    printf("Digite o nome: ");
+                                    fgets(cliente[c], 50, stdin);
+                                    cliente[c][strcspn(cliente[c], "\n")] = '\0';
+                                    
+                                    printf("Digite o telefone: ");
+                                    fgets(telefone[c], 50, stdin);
+                                    telefone[c][strcspn(telefone[c], "\n")] = '\0';
+                                
+                                    do {    
+                                        printf("Digite quantos PETS o cliente tem: ");
+                                        scanf("%d", &z); getchar();
+                                        nrPet[c] = z;
+                                    } while (nrPet[c] > 2 || nrPet[c] <= 0);
+                                    
+                                    totalPet += z; 
+                        
+                                    for (int i = totalPet - z; i < totalPet; i++) {
+                                        printf("Digite o nome do %d° PET: ", i + 1);
+                                        fgets(pet[i], 100, stdin);
+                                        pet[i][strcspn(pet[i], "\n")] = '\0';
+                                            
+                                        printf("Digite a espécie do PET: ");
+                                        fgets(especie[i], 100, stdin);
+                                        especie[i][strcspn(especie[i], "\n")] = '\0';
+                                            
+                                        printf("Digite a raça do PET: ");
+                                        fgets(raca[i], 100, stdin);
+                                        raca[i][strcspn(raca[i], "\n")] = '\0';
+                                            
+                                        do {  
+                                            if (portePet[i] < 0 && portePet[i] > 3) {
+                                                printf("Digite um valor válido!\n");
+                                            }    
+                                            printf("Digite o porte do PET: \n[1 - Pequeno/ 2 - Médio/ 3 - Grande]");
+                                            scanf("%d", &portePet[i]);
+                                        } while (portePet[i] < 0 && portePet[i] > 3);
+                                    }
+                                }
+                                } else {
+                                    printf("Limite de cadatros atingidos!");
+                                    totalClientes -= x;
+                                }
+                            break;
+                            } case 2: {
+                                /*Voltar ao MENU PRINCIPAL*/
+                                break;
+                            } default: {
+                                printf("Digite um valor válido!");
+                                system("clear");
+                            }
+                        }    
+                    } while (opcao != 3); 
+                break;  
+            } case 2: {
+                do {
+                    printf("\n=========== SERVIÇOS ============\n");
+                    printf("[1] Banho\n[2] Tosa\n[3] Veterinária\n[4] Voltar\n");
+                    printf("Digite a opção desejada: ");
+                    scanf("%d", &opcao); getchar();
+                    
+                    switch(opcao) {
+                        case 1: {
+                            printf("Digite o nome do cliente: ");
+                            fgets(clienteBusca, 50, stdin);
+                            clienteBusca[strcspn(clienteBusca, "\n")] = '\0';
+                            
+                            somaBusca = 0;
+                            contadora = 0;
+                            for (int c = 0; c < 5; c++) {
+                                if (strcmp(clienteBusca, cliente[c]) == 0) {
+                                    for (int j = 0; j <= c; j++) {
+                                        somaBusca += nrPet[j];
+                                    }
+                                    somaBusca == somaBusca - nrPet[c];
+                                    printf("========== ESCOLHA PET ==========");
+                                    while (contadora < nrPet[c]) {
+                                        printf("[%d] %s", contadora + 1, pet[somaBusca]);
+                                        if (nrPet[c] == 2) {
+                                            somaBusca == somaBusca + 1;
+                                        }
+                                    }
+                                    do {
+                                        printf("Digite o Nº do PET desejado para o banho: ");
+                                        scanf("%d", &opcao); getchar;
+                                    
+                                        if (opcao == 1 && nrPet[c] == 2) {
+                                            somaBusca -= 1;
+                                        } else if (opcao == 2 && nrPet[c] == 2) {
+                                            //SOMABUSCA MANTÉM
+                                        } else if (opcao == 1 && nrPet[c] == 1) {
+                                            //SOMABUSCA MANTÉM
+                                        } else {
+                                            printf("Digite um valor válido! ");
+                                        }
+                                    } while (opcao > 0 && opcao <= nrPet[c]);
+                                } else {
+                                    system("clear");
+                                    printf("Nome não encontrado, TENTE NOVAMENTE!\n\n");
+                                }
+                            }
+                            funcBanho(portePet, itemNome, itemValor, totalItens, total, somaBusca);
+                            break;
+                        } case 2: {
+                            printf("Digite o nome do cliente: ");
+                            fgets(clienteBusca, 50, stdin);
+                            clienteBusca[strcspn(clienteBusca, "\n")] = '\0';
+                            
+                            somaBusca = 0;
+                            contadora = 0;
+                            for (int c = 0; c < 5; c++) {
+                                if (strcmp(clienteBusca, cliente[c]) == 0) {
+                                    for (int j = 0; j <= c; j++) {
+                                        somaBusca += nrPet[j];
+                                    }
+                                    somaBusca == somaBusca - nrPet[c];
+                                    printf("========== ESCOLHA PET ==========");
+                                    while (contadora < nrPet[c]) {
+                                        printf("[%d] %s", contadora + 1, pet[somaBusca]);
+                                        if (nrPet[c] == 2) {
+                                            somaBusca == somaBusca + 1;
+                                        }
+                                    }
+                                    do {
+                                        printf("Digite o Nº do PET desejado para o banho: ");
+                                        scanf("%d", &opcao); getchar;
+                                    
+                                        if (opcao == 1 && nrPet[c] == 2) {
+                                            somaBusca -= 1;
+                                        } else if (opcao == 2 && nrPet[c] == 2) {
+                                            //SOMABUSCA MANTÉM
+                                        } else if (opcao == 1 && nrPet[c] == 1) {
+                                            //SOMABUSCA MANTÉM
+                                        } else {
+                                            printf("Digite um valor válido! ");
+                                        }
+                                    } while (opcao > 0 && opcao <= nrPet[c]);
+                                } else {
+                                    system("clear");
+                                    printf("Nome não encontrado, TENTE NOVAMENTE!\n\n");
+                                }
+                            }
+                            funcTosa(itemNome, itemValor, totalItens, total, somaBusca);
+                            break;
+                        } case 3: {
+                            printf("Digite o nome do cliente: ");
+                            fgets(clienteBusca, 50, stdin);
+                            clienteBusca[strcspn(clienteBusca, "\n")] = '\0';
+                            
+                            somaBusca = 0;
+                            contadora = 0;
+                            for (int c = 0; c < 5; c++) {
+                                if (strcmp(clienteBusca, cliente[c]) == 0) {
+                                    for (int j = 0; j <= c; j++) {
+                                        somaBusca += nrPet[j];
+                                    }
+                                    somaBusca == somaBusca - nrPet[c];
+                                    printf("========== ESCOLHA PET ==========");
+                                    while (contadora < nrPet[c]) {
+                                        printf("[%d] %s", contadora + 1, pet[somaBusca]);
+                                        if (nrPet[c] == 2) {
+                                            somaBusca == somaBusca + 1;
+                                        }
+                                    }
+                                    do {
+                                        printf("Digite o Nº do PET desejado para o banho: ");
+                                        scanf("%d", &opcao); getchar;
+                                    
+                                        if (opcao == 1 && nrPet[c] == 2) {
+                                            somaBusca -= 1;
+                                        } else if (opcao == 2 && nrPet[c] == 2) {
+                                            //SOMABUSCA MANTÉM
+                                        } else if (opcao == 1 && nrPet[c] == 1) {
+                                            //SOMABUSCA MANTÉM
+                                        } else {
+                                            printf("Digite um valor válido! ");
+                                        }
+                                    } while (opcao > 0 && opcao <= nrPet[c]);
+                                } else {
+                                    system("clear");
+                                    printf("Nome não encontrado, TENTE NOVAMENTE!\n\n");
+                                }
+                            }
+                            funcVeterinaria(itemNome, itemValor, totalItens, total, somaBusca);
+                            break;
+                        } case 4: {
+                            //VOLTAR AO MENU PRINCIPAL
+                            break;
+                        } default: {
+                            printf("Digite um valor válido!");
+                        }
+                    }
+                } while (opcao != 4);
+                break;
+            } case 3: {
+                do {
+                    printf("\n=========== PRODUTOS ===========\n");
+                    printf("[1] Alimentos\n[2] Acessórios\n[3] Higiene\n[4] Voltar\n");
+                    printf("Digite a opção desejada: ");
+                    scanf("%d", &opcao); getchar();
+                    switch(opcao) {
+                        case 1: {
+                            
+                            break;
+                        } case 2: {
+                            
+                            break;
+                        }case 3: {
+                            
+                            break;
+                        } case 4: {
+                            
+                            break;
+                        } default: {
+                            printf("Digite um valor válido!");
+                        }
+                    }
+                } while (opcao != 4);
+                break;
+            } case 4: {
+                
+                break;
+            } case 5: {
+                printf("Encerrando sistema..."); 
+                break;
+            } default: {
+                printf("Digite um valor válido!");
+            }
+        }
+    } while (opcao != 5);
+} 
+    return 0;
+    }
